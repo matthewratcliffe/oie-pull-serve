@@ -1,0 +1,20 @@
+<connectorMetaData path="pullserve">
+    <name>Pull-serve</name>
+    <author>Matthew Ratcliffe</author>
+    <pluginVersion>@PLUGIN_VERSION@</pluginVersion>
+    <!-- Exact string match against the server version, not a range; build.sh stamps it from MIRTH_VERSION. -->
+    <mirthVersion>@MIRTH_VERSION@</mirthVersion>
+    <url>https://openintegrationengine.org</url>
+    <description>Files the message in a persisted ledger as a named batch, to be served to a system that pulls it through a Pull-serve Listener. Queueing is idempotent on queue and batch id. The destination delivers nothing itself: link-trak is told the batch was delivered only when the listener confirms it.</description>
+
+    <clientClassName>org.openintegrationengine.connectors.pullserve.client.PullServeDispatcherPanel</clientClassName>
+    <serverClassName>org.openintegrationengine.connectors.pullserve.server.PullServeDispatcher</serverClassName>
+    <sharedClassName>org.openintegrationengine.connectors.pullserve.PullServeDispatcherProperties</sharedClassName>
+
+    <library type="CLIENT" path="pullserve-client.jar" />
+    <library type="SHARED" path="pullserve-shared.jar" />
+    <library type="SERVER" path="pullserve-server.jar" />
+
+    <protocol>PULLSERVE</protocol>
+    <type>DESTINATION</type>
+</connectorMetaData>

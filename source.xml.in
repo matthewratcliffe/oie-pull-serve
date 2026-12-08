@@ -1,0 +1,20 @@
+<connectorMetaData path="pullserve">
+    <name>Pull-serve Listener</name>
+    <author>Matthew Ratcliffe</author>
+    <pluginVersion>@PLUGIN_VERSION@</pluginVersion>
+    <!-- Exact string match against the server version, not a range; build.sh stamps it from MIRTH_VERSION. -->
+    <mirthVersion>@MIRTH_VERSION@</mirthVersion>
+    <url>https://openintegrationengine.org</url>
+    <description>An HTTP endpoint that serves the batches queued by Pull-serve destinations: GET returns the next batch, GET with an id replays one, POST to the id's ack path confirms one. Keeps a persisted ledger shared by every engine node, and calls link-trak back once delivery is confirmed.</description>
+
+    <clientClassName>org.openintegrationengine.connectors.pullserve.client.PullServeListenerPanel</clientClassName>
+    <serverClassName>org.openintegrationengine.connectors.pullserve.server.PullServeReceiver</serverClassName>
+    <sharedClassName>org.openintegrationengine.connectors.pullserve.PullServeReceiverProperties</sharedClassName>
+
+    <library type="CLIENT" path="pullserve-client.jar" />
+    <library type="SHARED" path="pullserve-shared.jar" />
+    <library type="SERVER" path="pullserve-server.jar" />
+
+    <protocol>PULLSERVE</protocol>
+    <type>SOURCE</type>
+</connectorMetaData>
